@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Job Cost Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .calculator-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .calculator-body {
+            padding: 30px;
+        }
+
+        .input-section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #4f46e5;
+            margin-bottom: 15px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #4b5563;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        label .label-note {
+            font-weight: 400;
+            color: #6b7280;
+            font-size: 13px;
+            font-style: italic;
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f9fafb;
+        }
+
+        input[type="number"]:focus, select:focus {
+            outline: none;
+            border-color: #4f46e5;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .input-prefix {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6b7280;
+            font-weight: 600;
+            pointer-events: none;
+        }
+
+        input[type="number"].with-prefix {
+            padding-left: 35px;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-left: 4px solid #0ea5e9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .info-box p {
+            color: #0369a1;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* Toggle Switch Styles */
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 2px solid #fbbf24;
+        }
+
+        .toggle-container.boiler-service {
+            background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+            border: 2px solid #4ade80;
+        }
+
+        .toggle-container.boiler-service .toggle-label {
+            color: #14532d;
+        }
+
+        .toggle-container.boiler-service .toggle-info {
+            color: #14532d;
+        }
+
+        .toggle-container.extra-hours {
+            background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+            border: 2px solid #818cf8;
+        }
+
+        .toggle-container.extra-hours .toggle-label {
+            color: #312e81;
+        }
+
+        .toggle-container.extra-hours .toggle-info {
+            color: #312e81;
+        }
+
+        .toggle-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #92400e;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #cbd5e1;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        input:checked + .slider {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        }
+
+        .boiler-service input:checked + .slider {
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+        }
+
+        .extra-hours input:checked + .slider {
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(30px);
+        }
+
+        .toggle-info {
+            font-size: 12px;
+            color: #92400e;
+            opacity: 0.8;
+            margin-left: 34px;
+            margin-top: 5px;
+        }
+
+        .hours-selector {
+            margin-top: 10px;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        .hours-selector.show {
+            display: block;
+        }
+
+        .hours-selector select {
+            width: 150px;
+            padding: 8px 12px;
+            border: 2px solid #6366f1;
+            background: white;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        button {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .calculate-btn {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
+        }
+
+        .reset-btn {
+            background: #f3f4f6;
+            color: #4b5563;
+        }
+
+        .reset-btn:hover {
+            background: #e5e7eb;
+        }
+
+        .results-section {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-radius: 15px;
+            display: none;
+        }
+
+        .results-section.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .result-row:last-child {
+            border-bottom: none;
+        }
+
+        .result-row.complicated-job-row {
+            background: rgba(245, 158, 11, 0.1);
+            margin: 0 -10px;
+            padding-left: 10px;
+            padding-right: 10px;
+            border-radius: 8px;
+        }
+
+        .result-row.boiler-service-row {
+            background: rgba(34, 197, 94, 0.1);
+            margin: 0 -10px;
+            padding-left: 10px;
+            padding-right: 10px;
+            border-radius: 8px;
+        }
+
+        .result-row.extra-hours-row {
+            background: rgba(99, 102, 241, 0.1);
+            margin: 0 -10px;
+            padding-left: 10px;
+            padding-right: 10px;
+            border-radius: 8px;
+        }
+
+        .result-label {
+            color: #92400e;
+            font-weight: 500;
+        }
+
+        .result-value {
+            color: #451a03;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .total-row {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #f59e0b;
+        }
+
+        .total-row .result-label {
+            font-size: 20px;
+            color: #78350f;
+        }
+
+        .total-row .result-value {
+            font-size: 24px;
+            color: #451a03;
+            font-weight: 700;
+        }
+
+        .breakdown-section {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 10px;
+        }
+
+        .breakdown-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #92400e;
+            margin-bottom: 10px;
+        }
+
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            font-size: 13px;
+            color: #78350f;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .calculator-body {
+                padding: 20px;
+            }
+        }
+
+        /* Icons */
+        .icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        .warning-icon {
+            width: 20px;
+            height: 20px;
+            fill: #d97706;
+        }
+
+        .boiler-icon {
+            width: 20px;
+            height: 20px;
+            fill: #16a34a;
+        }
+
+        .clock-icon {
+            width: 20px;
+            height: 20px;
+            fill: #4f46e5;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator-container">
+        <div class="header">
+            <h1>
+                <svg class="icon" fill="white" viewBox="0 0 24 24">
+                    <path d="M19,3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3M19,5V19H5V5H19M11.5,7.5H13V9H11.5V10.5H13V16H11V14.5H9.5V13H11V10.5H9.5V9H11V7.5H9.5V6H11.5V7.5M14.5,10.5H16V9H17.5V10.5H19V12H17.5V13.5H19V15H17.5V16.5H16V15H14.5V13.5H16V12H14.5V10.5Z"/>
+                </svg>
+                Job Cost Calculator
+            </h1>
+            <p>Professional pricing calculator with automatic VAT and markup calculations</p>
+        </div>
+
+        <div class="calculator-body">
+            <!-- Parts Section -->
+            <div class="input-section">
+                <div class="section-title">
+                    <svg class="icon" fill="#4f46e5" viewBox="0 0 24 24">
+                        <path d="M13.78 15.3L19.78 21.3L21.89 19.14L15.89 13.14L13.78 15.3M17.5 10.1C17.11 10.1 16.69 10.05 16.36 9.91L4.97 21.25L2.86 19.14L10.27 11.74L8.5 9.96L7.78 10.66L6.33 9.25V12.11L5.63 12.81L2.11 9.25L2.81 8.55H5.62L4.22 7.14L7.78 3.58C8.95 2.41 10.83 2.41 12 3.58L9.89 5.74L11.3 7.14L10.59 7.85L12.38 9.63L14.2 7.81C14.06 7.5 14 7.12 14 6.71C14 5.21 15.21 4 16.71 4C17.11 4 17.5 4.09 17.83 4.25L16.2 5.88L17.09 6.77L18.72 5.14C18.88 5.46 18.97 5.86 18.97 6.26C19 7.76 17.79 9 16.29 9C15.88 9 15.5 8.91 15.17 8.75L13.34 10.58L15.13 12.37L16.54 10.96L16.54 10.96L20.1 7.4L21.5 8.82L17.95 12.37L19.36 13.77L23 10.1L21.59 8.69L21.58 8.68C20.41 7.5 18.54 7.5 17.37 8.68L15.91 10.14L14.12 8.35L14.83 7.64C15 7.31 15.04 6.94 15.04 6.54C15.04 5.03 13.83 3.83 12.33 3.83C11.92 3.83 11.54 3.91 11.21 4.08L9.58 5.71L7.79 3.92C6.62 2.75 4.75 2.75 3.58 3.92L3.58 3.92M17.5 10.1Z"/>
+                    </svg>
+                    Parts Information
+                </div>
+                
+                <div class="input-group">
+                    <label for="partsQty">Number of Parts to Fit</label>
+                    <select id="partsQty">
+                        <option value="1">1 Part</option>
+                        <option value="2">2 Parts</option>
+                        <option value="3">3 Parts</option>
+                        <option value="4">4 Parts</option>
+                        <option value="5">5 Parts</option>
+                        <option value="6">6 Parts</option>
+                        <option value="7">7 Parts</option>
+                        <option value="8">8 Parts</option>
+                        <option value="9">9 Parts</option>
+                        <option value="10">10 Parts</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="partsCost">
+                        Parts Cost (before markup) 
+                        <span class="label-note">- excluding VAT</span>
+                    </label>
+                    <div style="position: relative;">
+                        <span class="input-prefix">£</span>
+                        <input type="number" id="partsCost" class="with-prefix" placeholder="0.00" step="0.01" min="0">
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <p>📌 A 20% markup will be automatically applied to parts cost</p>
+                </div>
+
+                <!-- Complicated Job Toggle -->
+                <div class="toggle-container">
+                    <div>
+                        <div class="toggle-label">
+                            <svg class="warning-icon" viewBox="0 0 24 24">
+                                <path d="M12,2L1,21H23M12,6L19.53,19H4.47M11,10V14H13V10M11,16V18H13V16"/>
+                            </svg>
+                            <span>Complicated Job</span>
+                        </div>
+                        <div class="toggle-info">Adds £60 additional labour charge</div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="complicatedJob">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <!-- Boiler Service Toggle -->
+                <div class="toggle-container boiler-service">
+                    <div>
+                        <div class="toggle-label">
+                            <svg class="boiler-icon" viewBox="0 0 24 24">
+                                <path d="M12,2A3,3 0 0,1 15,5V13A3,3 0 0,1 12,16A3,3 0 0,1 9,13V5A3,3 0 0,1 12,2M12,18A1,1 0 0,1 13,19V22H11V19A1,1 0 0,1 12,18M17,18A1,1 0 0,1 18,19V22H16V19A1,1 0 0,1 17,18M7,18A1,1 0 0,1 8,19V22H6V19A1,1 0 0,1 7,18Z"/>
+                            </svg>
+                            <span>Boiler Service Required</span>
+                        </div>
+                        <div class="toggle-info">Adds £60 service charge + VAT</div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="boilerService">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <!-- Extra Hours Toggle -->
+                <div class="toggle-container extra-hours">
+                    <div style="flex: 1;">
+                        <div class="toggle-label">
+                            <svg class="clock-icon" viewBox="0 0 24 24">
+                                <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M16.2,16.2L11,13V7H12.5V12.2L17,14.9L16.2,16.2Z"/>
+                            </svg>
+                            <span>Extra Hours Required</span>
+                        </div>
+                        <div class="toggle-info">£100 per hour + VAT</div>
+                        <div class="hours-selector" id="hoursSelector">
+                            <select id="extraHours">
+                                <option value="1">1 Hour</option>
+                                <option value="2">2 Hours</option>
+                                <option value="3">3 Hours</option>
+                                <option value="4">4 Hours</option>
+                                <option value="5">5 Hours</option>
+                            </select>
+                        </div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="extraHoursToggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Labour Section -->
+            <div class="input-section">
+                <div class="section-title">
+                    <svg class="icon" fill="#4f46e5" viewBox="0 0 24 24">
+                        <path d="M12,15C7.58,15 4,16.79 4,19V21H20V19C20,16.79 16.42,15 12,15M8,9A4,4 0 0,0 12,13A4,4 0 0,0 16,9M11.5,2C11.5,2 13,5.25 13,6.5C13,7.1 12.8,7.65 12.46,8.06C12.46,8.06 14,10.8 14,12C14,13.1 13.1,14 12,14C10.9,14 10,13.1 10,12C10,10.8 11.54,8.06 11.54,8.06C11.2,7.65 11,7.1 11,6.5C11,5.25 11.5,2 11.5,2Z"/>
+                    </svg>
+                    Labour Information
+                </div>
+                
+                <div class="input-group">
+                    <label for="additionalLabour">Additional Labour Charges (optional)</label>
+                    <div style="position: relative;">
+                        <span class="input-prefix">£</span>
+                        <input type="number" id="additionalLabour" class="with-prefix" placeholder="0.00" step="0.01" min="0">
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <p>📌 Base charge: £150 + VAT for fitting 1 part</p>
+                    <p>📌 Additional parts: £30 + VAT per additional part</p>
+                    <p>📌 Extra hours: £100 + VAT per hour</p>
+                    <p>📌 All prices will include 20% VAT automatically</p>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="button-group">
+                <button class="reset-btn" onclick="resetCalculator()">Reset</button>
+                <button class="calculate-btn" onclick="calculateTotal()">Calculate Total</button>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results" class="results-section">
+                <div class="result-row">
+                    <span class="result-label">Parts Cost (with 20% markup):</span>
+                    <span class="result-value" id="partsWithMarkup">£0.00</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">Base Labour (1st part):</span>
+                    <span class="result-value" id="baseLabour">£0.00</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">Additional Parts Labour:</span>
+                    <span class="result-value" id="additionalPartsLabour">£0.00</span>
+                </div>
+                <div class="result-row complicated-job-row" id="complicatedJobRow" style="display: none;">
+                    <span class="result-label">⚠️ Complicated Job Charge:</span>
+                    <span class="result-value" id="complicatedJobCharge">£0.00</span>
+                </div>
+                <div class="result-row boiler-service-row" id="boilerServiceRow" style="display: none;">
+                    <span class="result-label">🔧 Boiler Service Charge:</span>
+                    <span class="result-value" id="boilerServiceCharge">£0.00</span>
+                </div>
+                <div class="result-row extra-hours-row" id="extraHoursRow" style="display: none;">
+                    <span class="result-label">⏰ Extra Hours Charge:</span>
+                    <span class="result-value" id="extraHoursCharge">£0.00</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">Additional Labour Charges:</span>
+                    <span class="result-value" id="additionalLabourDisplay">£0.00</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">Subtotal (exc. VAT):</span>
+                    <span class="result-value" id="subtotal">£0.00</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-label">VAT (20%):</span>
+                    <span class="result-value" id="vatAmount">£0.00</span>
+                </div>
+                <div class="result-row total-row">
+                    <span class="result-label">TOTAL (inc. VAT):</span>
+                    <span class="result-value" id="totalAmount">£0.00</span>
+                </div>
+
+                <!-- Breakdown Section -->
+                <div class="breakdown-section">
+                    <div class="breakdown-title">Cost Breakdown Summary</div>
+                    <div class="breakdown-item">
+                        <span>Number of parts fitted:</span>
+                        <span id="summaryParts">0</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Parts markup applied:</span>
+                        <span id="markupAmount">£0.00</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Total labour charges:</span>
+                        <span id="totalLabourCharges">£0.00</span>
+                    </div>
+                    <div class="breakdown-item" id="complicatedJobSummary" style="display: none;">
+                        <span>Complicated job:</span>
+                        <span style="color: #d97706; font-weight: 600;">Yes (+£60)</span>
+                    </div>
+                    <div class="breakdown-item" id="boilerServiceSummary" style="display: none;">
+                        <span>Boiler service:</span>
+                        <span style="color: #16a34a; font-weight: 600;">Yes (+£60)</span>
+                    </div>
+                    <div class="breakdown-item" id="extraHoursSummary" style="display: none;">
+                        <span>Extra hours:</span>
+                        <span id="extraHoursSummaryText" style="color: #4f46e5; font-weight: 600;">0 hours</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle extra hours selector
+        document.getElementById('extraHoursToggle').addEventListener('change', function() {
+            const hoursSelector = document.getElementById('hoursSelector');
+            if (this.checked) {
+                hoursSelector.classList.add('show');
+            } else {
+                hoursSelector.classList.remove('show');
+            }
+            
+            // Auto-calculate if results are shown
+            if (document.getElementById('results').classList.contains('show')) {
+                calculateTotal();
+            }
+        });
+
+        // Auto-calculate when hours change
+        document.getElementById('extraHours').addEventListener('change', function() {
+            if (document.getElementById('results').classList.contains('show')) {
+                calculateTotal();
+            }
+        });
+
+        function calculateTotal() {
+            // Get input values
+            const partsQty = parseInt(document.getElementById('partsQty').value) || 1;
+            const partsCost = parseFloat(document.getElementById('partsCost').value) || 0;
+            const additionalLabour = parseFloat(document.getElementById('additionalLabour').value) || 0;
+            const isComplicatedJob = document.getElementById('complicatedJob').checked;
+            const isBoilerService = document.getElementById('boilerService').checked;
+            const hasExtraHours = document.getElementById('extraHoursToggle').checked;
+            const extraHours = hasExtraHours ? parseInt(document.getElementById('extraHours').value) : 0;
+
+            // Constants
+            const PARTS_MARKUP = 0.20; // 20% markup
+            const VAT_RATE = 0.20; // 20% VAT
+            const BASE_LABOUR = 150; // £150 for first part
+            const ADDITIONAL_PART_LABOUR = 30; // £30 per additional part
+            const COMPLICATED_JOB_CHARGE = 60; // £60 for complicated jobs
+            const BOILER_SERVICE_CHARGE = 60; // £60 for boiler service
+            const EXTRA_HOUR_RATE = 100; // £100 per extra hour
+
+            // Calculate parts with markup
+            const partsMarkupAmount = partsCost * PARTS_MARKUP;
+            const partsWithMarkup = partsCost + partsMarkupAmount;
+
+            // Calculate labour
+            const additionalPartsCount = Math.max(0, partsQty - 1);
+            const additionalPartsLabourCost = additionalPartsCount * ADDITIONAL_PART_LABOUR;
+            
+            // Add complicated job charge if applicable
+            const complicatedJobCost = isComplicatedJob ? COMPLICATED_JOB_CHARGE : 0;
+            
+            // Add boiler service charge if applicable
+            const boilerServiceCost = isBoilerService ? BOILER_SERVICE_CHARGE : 0;
+            
+            // Add extra hours charge if applicable
+            const extraHoursCost = extraHours * EXTRA_HOUR_RATE;
+            
+            const totalLabour = BASE_LABOUR + additionalPartsLabourCost + additionalLabour + complicatedJobCost + boilerServiceCost + extraHoursCost;
+
+            // Calculate totals
+            const subtotal = partsWithMarkup + totalLabour;
+            const vatAmount = subtotal * VAT_RATE;
+            const total = subtotal + vatAmount;
+
+            // Update display
+            document.getElementById('partsWithMarkup').textContent = `£${partsWithMarkup.toFixed(2)}`;
+            document.getElementById('baseLabour').textContent = `£${BASE_LABOUR.toFixed(2)}`;
+            document.getElementById('additionalPartsLabour').textContent = `£${additionalPartsLabourCost.toFixed(2)}`;
+            document.getElementById('additionalLabourDisplay').textContent = `£${additionalLabour.toFixed(2)}`;
+            document.getElementById('subtotal').textContent = `£${subtotal.toFixed(2)}`;
+            document.getElementById('vatAmount').textContent = `£${vatAmount.toFixed(2)}`;
+            document.getElementById('totalAmount').textContent = `£${total.toFixed(2)}`;
+
+            // Show/hide complicated job row
+            if (isComplicatedJob) {
+                document.getElementById('complicatedJobRow').style.display = 'flex';
+                document.getElementById('complicatedJobCharge').textContent = `£${complicatedJobCost.toFixed(2)}`;
+                document.getElementById('complicatedJobSummary').style.display = 'flex';
+            } else {
+                document.getElementById('complicatedJobRow').style.display = 'none';
+                document.getElementById('complicatedJobSummary').style.display = 'none';
+            }
+
+            // Show/hide boiler service row
+            if (isBoilerService) {
+                document.getElementById('boilerServiceRow').style.display = 'flex';
+                document.getElementById('boilerServiceCharge').textContent = `£${boilerServiceCost.toFixed(2)}`;
+                document.getElementById('boilerServiceSummary').style.display = 'flex';
+            } else {
+                document.getElementById('boilerServiceRow').style.display = 'none';
+                document.getElementById('boilerServiceSummary').style.display = 'none';
+            }
+
+            // Show/hide extra hours row
+            if (hasExtraHours && extraHours > 0) {
+                document.getElementById('extraHoursRow').style.display = 'flex';
+                document.getElementById('extraHoursCharge').textContent = `£${extraHoursCost.toFixed(2)} (${extraHours} hour${extraHours > 1 ? 's' : ''})`;
+                document.getElementById('extraHoursSummary').style.display = 'flex';
+                document.getElementById('extraHoursSummaryText').textContent = `${extraHours} hour${extraHours > 1 ? 's' : ''} (+£${extraHoursCost})`;
+            } else {
+                document.getElementById('extraHoursRow').style.display = 'none';
+                document.getElementById('extraHoursSummary').style.display = 'none';
+            }
+
+            // Update breakdown
+            document.getElementById('summaryParts').textContent = partsQty;
+            document.getElementById('markupAmount').textContent = `£${partsMarkupAmount.toFixed(2)}`;
+            document.getElementById('totalLabourCharges').textContent = `£${totalLabour.toFixed(2)}`;
+
+            // Show results
+            document.getElementById('results').classList.add('show');
+        }
+
+        function resetCalculator() {
+            document.getElementById('partsQty').value = '1';
+            document.getElementById('partsCost').value = '';
+            document.getElementById('additionalLabour').value = '';
+            document.getElementById('complicatedJob').checked = false;
+            document.getElementById('boilerService').checked = false;
+            document.getElementById('extraHoursToggle').checked = false;
+            document.getElementById('extraHours').value = '1';
+            document.getElementById('hoursSelector').classList.remove('show');
+            document.getElementById('results').classList.remove('show');
+        }
+
+        // Add Enter key support
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    calculateTotal();
+                }
+            });
+        });
+
+        // Auto-calculate when toggles change
+        document.getElementById('complicatedJob').addEventListener('change', function() {
+            // Only calculate if we have shown results before
+            if (document.getElementById('results').classList.contains('show')) {
+                calculateTotal();
+            }
+        });
+
+        document.getElementById('boilerService').addEventListener('change', function() {
+            // Only calculate if we have shown results before
+            if (document.getElementById('results').classList.contains('show')) {
+                calculateTotal();
+            }
+        });
+    </script>
+</body>
+</html>
+
